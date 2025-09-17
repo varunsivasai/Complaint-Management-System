@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Complaint Management</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body, html { height: 100%; overflow-x: hidden; }
+
+        /* Animated Gradient Background */
+        body {
+          background: linear-gradient(-45deg, #2193b0, #6dd5ed, #23a6d5, #23d5ab);
+          background-size: 400% 400%;
+          animation: gradientBG 12s ease infinite;
+          color: #fff;
+          position: relative;
+        }
+        @keyframes gradientBG {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+
+        /* Navbar */
+        header {
+          position: fixed;
+          top: 0; left: 0;
+          width: 100%;
+          background: rgba(0,0,0,0.6);
+          padding: 15px 40px;
+          display: flex; justify-content: space-between; align-items: center;
+          z-index: 1000;
+        }
+        header h1 { font-size: 22px; color: #00ffdd; }
+        nav a {
+          margin-left: 20px; color: #fff; text-decoration: none; font-weight: bold;
+          position: relative; transition: color 0.3s;
+        }
+        nav a::after {
+          content: "";
+          position: absolute;
+          left: 0; bottom: -5px;
+          width: 0; height: 2px;
+          background: #00ffdd;
+          transition: width 0.3s;
+        }
+        nav a:hover { color: #00ffdd; }
+        nav a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+          height: 100vh;
+          display: flex; flex-direction: column; justify-content: center; align-items: center;
+          text-align: center;
+          position: relative; z-index: 1;
+          padding: 0 20px;
+          animation: fadeIn 2s ease-out;
+        }
+        .hero h2 {
+          font-size: 42px; margin-bottom: 20px;
+          animation: slideDown 1.5s ease-out;
+        }
+        .hero p {
+          font-size: 18px; margin-bottom: 30px;
+          animation: fadeIn 3s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Login Options */
+        .cards {
+          display: flex;
+          gap: 30px;
+          margin-top: 40px;
+          flex-wrap: wrap;
+          justify-content: center;
+          animation: fadeIn 3s ease-in;
+        }
+        .card {
+          background: rgba(255,255,255,0.1);
+          padding: 30px;
+          border-radius: 12px;
+          width: 250px;
+          text-align: center;
+          transition: transform 0.4s, box-shadow 0.4s, background 0.4s;
+          cursor: pointer;
+          backdrop-filter: blur(8px);
+        }
+        .card:hover {
+          transform: scale(1.1) rotate(-1deg);
+          background: rgba(255,255,255,0.2);
+          box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+        }
+        .card h2 { font-size: 24px; margin-bottom: 15px; color: #00eaff; }
+        .card a {
+          display: inline-block;
+          width: 100%;
+          padding: 10px;
+          margin: 8px 0;
+          border-radius: 6px;
+          background: #00bcd4;
+          color: #fff; font-size: 16px; font-weight: bold;
+          text-decoration: none;
+          transition: background 0.3s, transform 0.2s;
+        }
+        .card a:hover { background: #008c9e; transform: scale(1.05); }
+
+        /* Footer */
+        footer {
+          position: relative; z-index: 1;
+          text-align: center;
+          padding: 20px;
+          background: rgba(0,0,0,0.7);
+          color: #aaa;
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<header>
+    <h1>CommunityCare</h1>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin}">Admin</a>
+        <a th:href="@{/users}">Users</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <h2>Smart Complaint Management for Residential Communities</h2>
+    <p>Report, track, and resolve issues seamlessly with transparency and efficiency.</p>
+
+    <!-- Login/Signup Cards -->
+    <div class="cards">
+        <div class="card" id="user">
+            <h2>User</h2>
+            <a th:href="@{/register/User}">Register</a>
+            <a th:href="@{/login/User}">Login</a>
+        </div>
+        <div class="card" id="admin">
+            <h2>Admin</h2>
+            <a th:href="@{/register/Admin}">Register</a>
+            <a th:href="@{/login/Admin}">Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 CommunityCare. All Rights Reserved.</p>
+</footer>
+
+<script>
+    // Smooth scroll (works only if anchor IDs exist)
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", e => {
+        const href = link.getAttribute("href");
+        if(href && href.startsWith("#")) {
+          e.preventDefault();
+          document.querySelector(href)
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+</script>
+</body>
+</html>
